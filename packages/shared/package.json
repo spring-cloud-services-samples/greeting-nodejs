@@ -1,0 +1,12 @@
+{
+  "name": "@greeting/shared",
+  "version": "1.0.0",
+  "description": "Utilities and shared code for greeting applications",
+  "main": "index.js",
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "dotenv": "^17.2.0",
+    "eureka-js-client": "^4.5.0"
+  }
+}
