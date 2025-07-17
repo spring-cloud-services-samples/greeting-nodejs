@@ -1,0 +1,9 @@
+applications:
+  - name: greeter-messages
+    random-route: true
+    memory: 64M
+    buildpack: nodejs_buildpack
+    services:
+      - greeter-service-registry
+    env:
+      NODE_ENV: development
