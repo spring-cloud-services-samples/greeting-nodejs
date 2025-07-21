@@ -1,12 +1,10 @@
-name: greeter-ci
+name: ci
 
 on:
   push:
-    branches: ["main"]
-    paths: ["greeter/**"]
+    branches: ['main']
   pull_request:
-    branches: ["main"]
-    paths: ["greeter/**"]
+    branches: ['main']
 
 jobs:
   check:
@@ -19,14 +17,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: "greeter/package-lock.json"
+          node-version: '20'
+          cache: 'npm'
 
       - name: Install dependencies
-        working-directory: ./greeter
         run: npm ci
 
       - name: Check Lint
-        working-directory: ./greeter
         run: npm run check
