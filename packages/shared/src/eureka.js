@@ -25,6 +25,10 @@ const getClient = async (port) => {
         $: port,
         '@enabled': true,
       },
+      securePort: {
+        $: port,
+        '@enabled': true,
+      },
       vipAddress: 'UNKNOWN',
       dataCenterInfo: {
         '@class': 'com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo',

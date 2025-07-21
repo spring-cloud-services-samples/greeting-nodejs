@@ -5,15 +5,24 @@ import { env, eureka } from '@greeting/shared';
 const app = express();
 const eurekaClient = await eureka.getClient(env.port);
 
-const lookupService = () => {
-  return eurekaClient.getInstancesByAppId('GREETER-MESSAGES')[0]?.hostName;
+const serviceHost = () => {
+  const instances =
+    eurekaClient
+      .getInstancesByAppId('GREETER-MESSAGES')
+      ?.filter((instance) => instance.status === 'UP') || [];
+
+  if (instances.length === 0) {
+    throw new Error('No instances of GREETER-MESSAGES available');
+  }
+
+  return instances[0].hostName;
 };
 
 app.get('/hello', async (req, res) => {
   const salutation = req.query.salutation || 'Hello';
   const name = req.query.name || 'Bob';
 
-  const url = `https://${lookupService()}/greeting?salutation=${salutation}&name=${name}`;
+  const url = `https://${serviceHost()}/greeting?salutation=${salutation}&name=${name}`;
 
   const response = await axios.get(`${url}`, {
     headers: {
