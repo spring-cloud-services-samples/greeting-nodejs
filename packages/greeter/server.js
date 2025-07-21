@@ -1,7 +1,6 @@
 import axios from 'axios';
 import express from 'express';
-import env from './environment/index.js';
-import eureka from './src/eureka.js';
+import { env, eureka } from '@greeting/shared';
 
 const app = express();
 const eurekaClient = await eureka.getClient(env.port);

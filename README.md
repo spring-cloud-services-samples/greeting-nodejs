@@ -1,9 +1,8 @@
-# Service Registry nodejs sample
+# Service Registry Node.js sample
 
-![Greeter CI](https://github.com/spring-cloud-services-samples/greeting-nodejs/actions/workflows/greeter-ci.yml/badge.svg)
-![Greeter Messages CI](https://github.com/spring-cloud-services-samples/greeting-nodejs/actions/workflows/greeter-messages-ci.yml/badge.svg)
+![CI](https://github.com/spring-cloud-services-samples/greeting-nodejs/actions/workflows/ci.yml/badge.svg)
 
-Sample nodejs application demonstrating the use of Service Registry in Tanzu Platform for Cloud Foundry.
+Sample Node.js application demonstrating the use of Service Registry in Tanzu Platform for Cloud Foundry.
 
 For information on the Service Registry product in Tanzu Platform for Cloud Foundry, please [see the documentation](https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/spring-cloud-services-for-cloud-foundry/3-3/scs-tanzu/service-registry-index.html).
 
@@ -15,16 +14,22 @@ For information on the Service Registry product in Tanzu Platform for Cloud Foun
  cf create-service p.service-registry standard greeter-service-registry
 ```
 
+- Install dependencies
+
+```
+ npm install && cf push
+```
+
 - Push the `greeter-messages` application:
 
 ```
- cd greeter-messages && npm install && cf push
+ cd greeter-messages && cf push
 ```
 
 - Push the `greeter` application:
 
 ```
- cd greeter && npm install && cf push
+ cd greeter && cf push
 ```
 
 ## Trying It Out

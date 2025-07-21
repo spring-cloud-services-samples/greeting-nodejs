@@ -1,12 +1,13 @@
 {
-  "name": "greeter-messages",
+  "name": "greeting",
   "version": "1.0.0",
   "description": "Sample application demonstrating use of Service Registry for Tanzu",
-  "main": "server.js",
-  "type": "module",
+  "private": true,
   "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "start": "node server.js",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --check .",
@@ -16,13 +17,7 @@
   },
   "engines": {
     "node": "^22.0.0",
-    "npm": "^11.0.0"
-  },
-  "dependencies": {
-    "dotenv": "^17.2.0",
-    "eureka-js-client": "^4.5.0",
-    "express": "^5.1.0",
-    "simple-oauth2": "^5.1.0"
+    "npm": "^10.0.0"
   },
   "devDependencies": {
     "eslint": "^9.31.0",
