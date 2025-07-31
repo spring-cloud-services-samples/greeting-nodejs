@@ -1,4 +1,3 @@
-import axios from 'axios';
 import express from 'express';
 import { env, eureka } from '@greeting/shared';
 
@@ -24,13 +23,17 @@ app.get('/hello', async (req, res) => {
 
   const url = `https://${serviceHost()}/greeting?salutation=${salutation}&name=${name}`;
 
-  const response = await axios.get(`${url}`, {
+  const response = await fetch(`${url}`, {
     headers: {
       Accept: 'text/plain',
     },
   });
 
-  res.send(response.data);
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+
+  res.send(await response.text());
 });
 
 app.listen(env.port, '0.0.0.0', () => {

@@ -17,7 +17,7 @@ For information on the Service Registry product in Tanzu Platform for Cloud Foun
 - Install dependencies
 
 ```
- npm install && cf push
+ npm install
 ```
 
 - Push the `greeter-messages` application:
