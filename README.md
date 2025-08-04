@@ -23,13 +23,13 @@ For information on the Service Registry product in Tanzu Platform for Cloud Foun
 - Push the `greeter-messages` application:
 
 ```
- cd greeter-messages && cf push
+ cd packages/greeter-messages && cf push
 ```
 
 - Push the `greeter` application:
 
 ```
- cd greeter && cf push
+ cd packages/greeter && cf push
 ```
 
 ## Trying It Out
