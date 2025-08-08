@@ -6,7 +6,7 @@ import { Eureka } from 'eureka-js-client';
 const addressInfo = services.getAddressInfo('p.service-registry');
 
 // Initializes and returns a Eureka client.
-const getClient = async (port) => {
+const getClient = async () => {
   const client = new Eureka({
     // Auth configuration
     requestMiddleware: async (requestOpts, done) => {
@@ -22,11 +22,11 @@ const getClient = async (port) => {
       ipAddr: application.getInternalIpAddress(),
       instanceId: `${application.getHostname()}:${application.getInstanceId() || '0'}`,
       port: {
-        $: port,
+        $: 80,
         '@enabled': true,
       },
       securePort: {
-        $: port,
+        $: 443,
         '@enabled': true,
       },
       vipAddress: 'UNKNOWN',

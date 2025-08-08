@@ -2,7 +2,7 @@ import express from 'express';
 import { env, eureka } from '@greeting/shared';
 
 const app = express();
-const eurekaClient = await eureka.getClient(env.port);
+const eurekaClient = await eureka.getClient();
 
 app.get('/greeting', async (req, res) => {
   const salutation = req.query.salutation || 'Hello';
